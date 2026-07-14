@@ -1,0 +1,6 @@
+proxmox_api_url       = "https://192.168.15.7:8006/api2/json"
+proxmox_api_token     = "root@pam!mcp-token=00000000-0000-0000-0000-000000000000"
+proxmox_insecure_tls  = true
+node                  = "pve"
+template_vmid         = 1001
+ssh_public_key        = "ssh-ed25519 AAAA... marcio-awx-vm"

@@ -1,0 +1,26 @@
+---
+- name: Smoke-test connectivity to every Proxmox-managed guest
+  hosts: proxmox_managed
+  gather_facts: true
+
+  tasks:
+    - name: Ping host
+      ansible.builtin.ping:
+
+    - name: Report OS
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} is {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+- name: Baseline packages on ansible client targets
+  hosts: ansible_clients
+  become: true
+
+  tasks:
+    - name: Ensure common packages are present
+      ansible.builtin.apt:
+        name:
+          - curl
+          - vim
+          - git
+        state: present
+        update_cache: true
